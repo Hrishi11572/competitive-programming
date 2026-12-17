@@ -16,14 +16,22 @@ int main() {
 	
 	for(int i=0; i<n; i++) {
 		// where to place a[i]
-		int l = 0; 
-		while(l < T.size() && T[l] < a[i]){
-			l++; 
-		}
+		// The code commented below leads to O(N^2)
+		//~ int l = 0; 
+		//~ while(l < T.size() && T[l] < a[i]){
+			//~ l++; 
+		//~ }
 		
-		if(l == T.size()) T.push_back(a[i]);
-		else {
-			T[l] = a[i]; 
+		//~ if(l == T.size()) T.push_back(a[i]);
+		//~ else {
+			//~ T[l] = a[i]; 
+		//~ }
+		auto it = lower_bound(T.begin(), T.end(), a[i]);
+		
+		if(it == T.end()) {
+			T.push_back(a[i]);
+		}else{
+			*it = a[i]; 
 		}
 	}
 		

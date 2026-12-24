@@ -20,20 +20,20 @@ indent_mode=2
 [project]
 name=competitive-programming
 base_path=/Users/hrishikeshtiwari/Desktop/competitive-programming
+description=
 
 [long line marker]
 long_line_behaviour=1
 long_line_column=72
 
 [files]
-current_page=0
-FILE_NAME_0=85;C++;0;EUTF-8;1;1;0;%2FUsers%2Fhrishikeshtiwari%2FDesktop%2Fcompetitive-programming%2FCSES-DP%2FLIS2.cpp;0;4
+current_page=-1
 
 [VTE]
 last_dir=/Users/hrishikeshtiwari
 
 [prjorg]
-expanded_paths=/Users/hrishikeshtiwari/Desktop/competitive-programming/CSES-DP;
+expanded_paths=
 source_patterns=*.c;*.C;*.cpp;*.cxx;*.c++;*.cc;*.m;
 header_patterns=*.h;*.H;*.hpp;*.hxx;*.h++;*.hh;
 ignored_dirs_patterns=.*;CVS;

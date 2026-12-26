@@ -1,0 +1,12 @@
+Problem : Optimal Selection (refr : Competitive Programmer's Handbook by Antti Laaksonen)
+
+---------------------------------------------------------------------------------------------------
+We are given the prices of k products over n days, and we want to buy each product exactly once. However, we are allowed to buy at most one product in a day. What is the minimum total price? For example, consider the following scenario (k = 3 and n = 8):
+
+product0    6 9 5 2 8 9 1 6
+product1    8 2 6 2 7 5 7 2
+product2    5 3 9 7 3 5 1 4
+---------------------------------------------------------------------------------------------------
+
+Solution Strategy : 
+

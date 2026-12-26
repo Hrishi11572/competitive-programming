@@ -1,0 +1,33 @@
+We are tasked to find the Length of the Longest Increasing Subsequence
+in an array: 
+
+	a = [a1, a2, a3, a4, ..., an]
+
+we devise the following technique: 
+
+-> we maintain an array T[], where T[l] stores the smallest element of 
+the array a[], where a longest increasing subsequence of length l can 
+end. 
+
+-> So throughout this approach, we will build up the T[] array. 
+
+-> At the end, the length of the T[] array gives the length of the 
+longest increasing subsequence
+
+-----------------------------------------------------------------------
+
+How to Build the T[] array ? 
+
+-> we move from left to right in the array a[], and ask where inside T[]
+can we place a[i], i.e what increasing sequence of length `l` can end in
+a[i] ? 
+
+-> we can place a[i] at T[l] if T[l-1] is strictly smaller than a[i]
+and if there is already some entry at T[l], then a[i] must also be 
+smaller than that entry itself i.e a[i] < T[l]
+
+-> initially T[] is empty. we build it iteratively. Tc = O(N^2)
+The above mentioned step can be made faster if we use Binary search to 
+find the required l. TC = O(N * logN)
+
+

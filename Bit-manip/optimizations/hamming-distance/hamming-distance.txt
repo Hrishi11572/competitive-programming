@@ -1,0 +1,20 @@
+What is this Hamming distance ??
+
+the hamming distance between two strings is the number of positions where the two strings differ. 
+
+For ex: S1 = 110110
+        S2 = 010101
+             *...** (* shows the difference and . shows same characters)  
+
+Therefore, the hamming  distance between S1 and S2 is 3
+
+
+####### TASK #########
+
+Given a list of n bit strings, each of length k, calculate the minimum Hamming distance between two strings in the list. For example, the answer for [00111,01101,11110] is 2, because:
+
+• hamming(00111,01101) = 2,
+• hamming(00111,11110) = 3, and
+• hamming(01101,11110) = 3
+
+The brute force runs in O(n^2 * k), can we do better than this for k < 32? 

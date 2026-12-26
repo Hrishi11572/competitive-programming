@@ -1,0 +1,8 @@
+#######  TASK  ########
+
+Given an n× n grid whose each square is either black (1) or white (0), calculate the number of subgrids whose all corners are black (1). 
+
+
+Brute Force Solution: O(n^3)
+
+The brute force idea is simple, for all pairs of rows (a, b), count the number of columns which are black in both the rows simultaneously. You can choose any two of the columns to create a subgrdi. { (Count) C (2) } subgrids can then be formed. 

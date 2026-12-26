@@ -10,3 +10,9 @@ product2    5 3 9 7 3 5 1 4
 
 Solution Strategy : 
 
+let total (S, d) == minimum total value of the gross price of the subset of elements S, uptil day d
+By deciding for items of day d (i.e, take or not take an item): 
+
+Total(S, d) = min( Total(S, d-1) , min( Total(S \ x, d-1) + price[x][d]; x E S ) )
+
+where price[x][d] = price of the product x on day d

@@ -10,31 +10,25 @@
 using ll = long long; 
 
 std::vector<std::vector<int>>g; 
-std::vector<int>visited; 
 std::vector<std::vector<ll>>dp; 
 
-
-void dfs(int node, int color){
-    visited[node] = 1; 
+ll dfs(int node, int parent, int color){
+    if(dp[node][color] != -1) return dp[node][color]; 
     
-    for(auto v: g[node]){
-        if(!visited[v] && color==0){
-            dfs(v, 1);
-        }else if(!visited[v] && color==1){
-            dfs(v, color); 
-            dfs(v, !color);
+    dp[node][color] = 1; 
+    for(auto v : g[node]) {
+        if(v != parent) {
+            if(color == 0) { // color = black 
+                dp[node][color] = (dp[node][color] * dfs(v, node, 1))%MOD; 
+            }else {
+                ll val = (dfs(v, node, 1) + dfs(v, node, 0)) % MOD; 
+                dp[node][color] =  (dp[node][color] * val)%MOD; 
+            }
         }
     }
     
-    dp[node][color] = 0; 
-    for(auto v: g[node]){
-        dp[node][color] += dp[v][!color]; 
-        if(dp[node][!color] >= MOD){
-            dp[node][!color] -= MOD; 
-        }
-    }
+    return dp[node][color]; 
 }
-
 
 int main() {
     int n; 
@@ -48,19 +42,12 @@ int main() {
         g[b].push_back(a); 
     }
     
-    dp.assign(n+1, std::vector<ll>(n+1, 0));
+    dp.assign(n+1, std::vector<ll>(2, -1));
     
     // 0 = black , 1 = white 
     int root=1; 
     
-    // first dfs 
-    visited.resize(n+1,0); 
-    dfs(root, 0);
-    
-    visited.resize(n+1,0); 
-    // second dfs 
-    dfs(root, 1);
-    
-    std::cout << (dp[root][0] + dp[root][1])%MOD << "\n";
+    ll ans = (dfs(root, 0 , 0) + dfs(root, 0, 1))%MOD; 
+    std::cout << ans << "\n";
     return 0;
 }

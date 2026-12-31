@@ -2,6 +2,6 @@
 
 - Author : Hrishikesh Tiwari 
 - Handle : practicingman
-- Platforms : codeforces, atCoder 
+- Platforms : atCoder 
 
 PS: be a little bit narcissist ;)
